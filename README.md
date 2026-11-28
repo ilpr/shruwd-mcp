@@ -1,5 +1,7 @@
 # shruwd-mcp
 
+[![shruwd-mcp MCP server](https://glama.ai/mcp/servers/ilpr/shruwd-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ilpr/shruwd-mcp)
+
 A local [MCP](https://modelcontextprotocol.io) server for [Shruwd](https://shruwd.io).
 It lets an AI agent — Claude Desktop, Claude Code, Cursor, anything that speaks MCP —
 set up a brand, add the prompts and competitors to track, read how the brand appears in
