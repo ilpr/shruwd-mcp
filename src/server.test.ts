@@ -340,4 +340,37 @@ describe('shruwd-mcp', () => {
       for (const size of icon.sizes ?? []) expect(size).toMatch(/^(\d+x\d+|any)$/);
     }
   });
+
+  it('ships the Gemini CLI extension at the same version, with the key declared as a setting', async () => {
+    // gemini-extension.json sits at the root of the public repo, which is where
+    // geminicli.com/extensions looks for it. Gemini CLI strips every variable
+    // whose name matches *KEY* from a server's environment unless the extension
+    // declares it under `settings`, so without that entry cli.ts starts with no
+    // key and exits. A sensitive setting is kept in the system keychain.
+    const read = async (file: string) => JSON.parse(await readFile(new URL(file, import.meta.url), 'utf8'));
+    const pkg = (await read('../package.json')) as { name: string; version: string };
+    const extension = (await read('../gemini-extension.json')) as {
+      name: string;
+      version: string;
+      description: string;
+      mcpServers: Record<string, { command: string; args: string[]; env?: Record<string, string> }>;
+      settings: { name: string; description: string; envVar: string; sensitive?: boolean }[];
+    };
+
+    expect(extension.version).toBe(pkg.version);
+    // The CLI installs into a directory of this name and accepts only these characters.
+    expect(extension.name).toBe(pkg.name);
+    expect(extension.name).toMatch(/^[a-z0-9-]+$/);
+    expect(extension.description.length).toBeGreaterThan(0);
+
+    // Server names must not carry an underscore: the CLI's tool policy splits on it.
+    expect(Object.keys(extension.mcpServers)).toEqual(['shruwd']);
+    const server = extension.mcpServers.shruwd;
+    expect(server?.command).toBe('npx');
+    expect(server?.args).toContain(pkg.name);
+    expect(server?.env).toEqual({ SHRUWD_API_KEY: '$SHRUWD_API_KEY' });
+
+    expect(extension.settings.map((setting) => setting.envVar)).toEqual(['SHRUWD_API_KEY']);
+    expect(extension.settings[0]?.sensitive).toBe(true);
+  });
 });

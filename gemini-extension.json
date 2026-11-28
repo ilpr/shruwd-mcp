@@ -1,0 +1,20 @@
+{
+  "name": "shruwd-mcp",
+  "version": "0.1.15",
+  "description": "See where you stand in AI answers, why they leave you out and which page to change.",
+  "mcpServers": {
+    "shruwd": {
+      "command": "npx",
+      "args": ["-y", "shruwd-mcp"],
+      "env": { "SHRUWD_API_KEY": "$SHRUWD_API_KEY" }
+    }
+  },
+  "settings": [
+    {
+      "name": "Shruwd API key",
+      "description": "API key from the Shruwd dashboard, under Account -> API keys.",
+      "envVar": "SHRUWD_API_KEY",
+      "sensitive": true
+    }
+  ]
+}

@@ -94,3 +94,9 @@ findings report the remainder as a `locked` count rather than hiding that it exi
 |---|---|
 | `SHRUWD_API_KEY` | Required. |
 | `SHRUWD_API_URL` | Optional. Defaults to `https://shruwd.io/api/v1`. |
+
+## Support and privacy
+
+Questions and problems: [info@shruwd.io](mailto:info@shruwd.io), or
+[open an issue](https://github.com/ilpr/shruwd-mcp/issues). Privacy policy:
+[shruwd.io/privacy](https://shruwd.io/privacy).
