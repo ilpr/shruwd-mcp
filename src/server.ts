@@ -955,9 +955,9 @@ export function createShruwdMcpServer(shruwd: Shruwd): McpServer {
       title: 'Create log-drain token',
       description:
         'Mints the token the brand\'s server sends its access logs with, and returns the endpoint to ' +
-        'POST them to plus a `setup` object with three routes: an HTTP log drain (Vercel, Netlify, ' +
-        'Fly), a Cloudflare Logpush HTTP destination (Enterprise zones; the destinationUrl embeds the ' +
-        'token), or the reference forwarder Worker (any other Cloudflare plan or CDN-served site). ' +
+        'POST them to plus a `setup` object with three routes: an HTTP log drain (Vercel on Pro or ' +
+        'Enterprise, Netlify on Enterprise, Fly), a Cloudflare Logpush HTTP destination (Enterprise ' +
+        'zones; the destinationUrl embeds the token), or the reference forwarder Worker (any other Cloudflare plan or CDN-served site). ' +
         'The token is shown once and never again; previous tokens are revoked. Ask which platform the ' +
         'site runs on, then give the user that route\'s values verbatim. Logs power the crawler view ' +
         'and the highest-confidence findings. Requires the admin role on the brand: a key held by an ' +
