@@ -1,0 +1,20 @@
+{
+  "note": "Written by scripts/build-scan-core.mjs. src/scan.test.ts compares these hashes with the files.",
+  "outputs": {
+    "scan-core.js": "08025c44fc0fe9ae4996450bd9b406ecf955687311130f2e813a2fe2eab9f56e",
+    "scan-core.d.ts": "300aff7bed82e5e570ed231f29dea4a94d9ea5091e080f1ae7b7aa4398e0e0e8"
+  },
+  "inputs": {
+    "node_modules/tldts/dist/cjs/index.js": "95e4759f27a4c7b9c775cb7b474576c845196c9894e7caecfc192ded419dfaaf",
+    "packages/core/src/diagnostics/domainScan.ts": "993e55d216afec06d7ada02bb7ccb09174b904a05fe74e4ec2ff54070153240b",
+    "packages/core/src/diagnostics/html.ts": "1e749b819dc6ee0475ac1f8724881d51461a7f0759411ecb37e5e998196da06d",
+    "packages/core/src/diagnostics/robots.ts": "39b9428dc7d792cb219aa8611d15deecfb04a94b7cc9cc386ee52efecb0b47d1",
+    "packages/core/src/diagnostics/rules/accessJsOnlyContent.ts": "d72d1e1f0f09d7fbc6ae78935d4a130095fc57e2f4d0fc894942b535b9298895",
+    "packages/core/src/diagnostics/rules/accessRobotsBlock.ts": "7690d737c32d56b71d13625b23faaacaa365bdca2c56739d346e0c15ea3334af",
+    "packages/core/src/plans.ts": "4ab5bc6880ef01127beee29a505d0c6799b851379a41c53d463b280a9a503ef7",
+    "packages/core/src/setup/homepage.ts": "fb19ddef9e3972b586a67043ba9fdcf8d1f19e6ca5860f23cc67a0f75a9418aa",
+    "packages/core/src/url/domain.ts": "4ed42755a4034da31221d43635968c61eec66c5e92c8d9d48768339cc7a23687",
+    "server/utils/domainScan.ts": "755b41b11086697ec136c8dd146e1a814986328c5f03d71c64519d57c6535c8b",
+    "server/utils/guardedFetch.ts": "558e9cdc1272576836e41d66a4fc267496f4bae22706b6db771b6e091e927a51"
+  }
+}

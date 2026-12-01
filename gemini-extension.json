@@ -1,6 +1,6 @@
 {
   "name": "shruwd-mcp",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "See where you stand in AI answers, why they leave you out and which page to change.",
   "mcpServers": {
     "shruwd": {

@@ -14,6 +14,27 @@ brands you are a member of otherwise. It acts with your role on each brand: read
 needs the owner. To work across several workspaces, mint a key in each and add one
 server entry per workspace.
 
+## Audit a site without an account
+
+One command needs no key and no account. It checks what a site's `robots.txt` says to AI
+crawlers, and whether each page's content is in its HTML or only appears once JavaScript runs:
+
+```powershell
+npx -y shruwd-mcp scan example.com --path /pricing
+```
+
+- `--path` adds a page on the same site, up to 10. `--json` prints the result for an agent to read.
+- A blocked crawler comes with the rule that blocks it and the rule's line number. A block on a
+  crawler that only collects training data is labelled as one.
+- It runs the code behind the free audit at
+  [shruwd.io/tools/ai-visibility-audit](https://shruwd.io/tools/ai-visibility-audit), on your
+  machine. It fetches the pages and `robots.txt`, reads nothing from your project, stores
+  nothing and sends nothing to Shruwd.
+- It fetches as a browser and never with an AI crawler's user agent. From an address the
+  crawler's maker doesn't own, that would test how the site treats a fake crawler, and sites
+  that verify crawlers by address refuse those on purpose. Whether the real crawlers get
+  through shows in your server or CDN logs.
+
 ## Hosted, no install
 
 The same tools run at `https://shruwd.io/mcp` (Streamable HTTP). In Claude.ai, ChatGPT
@@ -92,7 +113,7 @@ findings report the remainder as a `locked` count rather than hiding that it exi
 
 | Variable | |
 |---|---|
-| `SHRUWD_API_KEY` | Required. |
+| `SHRUWD_API_KEY` | Required, except for `scan`. |
 | `SHRUWD_API_URL` | Optional. Defaults to `https://shruwd.io/api/v1`. |
 
 ## Support and privacy

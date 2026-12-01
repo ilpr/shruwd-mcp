@@ -7,7 +7,7 @@
   "icons": [
     { "src": "https://shruwd.io/android-chrome-512x512.png", "mimeType": "image/png", "sizes": ["512x512"] }
   ],
-  "version": "0.1.15",
+  "version": "0.1.16",
   "repository": {
     "url": "https://github.com/ilpr/shruwd-mcp",
     "source": "github"
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "shruwd-mcp",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {
