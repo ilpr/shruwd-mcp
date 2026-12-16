@@ -1,6 +1,8 @@
 # shruwd-mcp
 
 [![shruwd-mcp MCP server](https://glama.ai/mcp/servers/ilpr/shruwd-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ilpr/shruwd-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ilpr-shruwd-mcp-53ee0f87/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ilpr-shruwd-mcp-53ee0f87)
+
 
 A local [MCP](https://modelcontextprotocol.io) server for [Shruwd](https://shruwd.io).
 It lets an AI agent — Claude Desktop, Claude Code, Cursor, anything that speaks MCP —
